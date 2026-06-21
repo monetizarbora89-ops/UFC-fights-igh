@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Clientes Pro</title>
+
+<meta name="theme-color" content="#0077ff">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+    text-align:center;
+    color:#222;
+    padding:20px;
+}
+
+/* SPLASH */
+#splash{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background: linear-gradient(135deg, #0077ff, #00c6ff);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+/* ÍCONE VISUAL (NÃO PRECISA IMAGEM) */
+.logo{
+    width:90px;
+    height:90px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#0077ff,#00c6ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:bold;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    margin-bottom:15px;
+}
+
+/* HEADER */
+h1{
+    font-size:22px;
+    margin:10px 0;
+}
+
+.info{
+    font-size:14px;
+    margin-bottom:20px;
+    color:#444;
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    margin:18px auto;
+    width:92%;
+    max-width:520px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.title{
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.counter{
+    color:#0077ff;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* PROGRESS */
+.progress{
+    height:8px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:12px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#0077ff,#00c6ff);
+}
+
+/* BOLINHAS */
+.bubbles{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:4px;
+    margin-bottom:12px;
+}
+
+.bubble{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#eee;
+    border:1px solid #ccc;
+}
+
+.bubble.active{
+    background:#0077ff;
+    box-shadow:0 0 6px rgba(0,119,255,0.5);
+}
+
+/* BOTÃO */
+button{
+    padding:10px 12px;
+    margin:4px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    background:#0077ff;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <div class="logo">MC</div>
+    <h1>Meta Clientes Pro</h1>
+    <p>Carregando painel...</p>
+</div>
+
+<h1> Dashboard de Metas</h1>
+
+<div class="info">
+ Início: 21/06/2026 <br>
+ Meta: 21/08/2026 (100 clientes cada)
+</div>
+
+<!-- TV -->
+<div class="card">
+    <div class="title">Clientes TV </div>
+    <div class="counter" id="counter-tv">0 / 100</div>
+    <div class="progress"><div class="bar" id="bar-tv"></div></div>
+    <div class="bubbles" id="tv"></div>
+    <button onclick="add('tv')">+1 Cliente</button>
+</div>
+
+<!-- CELULAR -->
+<div class="card">
+    <div class="title">Clientes Celular </div>
+    <div class="counter" id="counter-mobile">0 / 100</div>
+    <div class="progress"><div class="bar" id="bar-mobile"></div></div>
+    <div class="bubbles" id="mobile"></div>
+    <button onclick="add('mobile')">+1 Cliente</button>
+</div>
+
+<!-- PROJETOR -->
+<div class="card">
+    <div class="title">Clientes Projetor </div>
+    <div class="counter" id="counter-projector">0 / 100</div>
+    <div class="progress"><div class="bar" id="bar-projector"></div></div>
+    <div class="bubbles" id="projector"></div>
+    <button onclick="add('projector')">+1 Cliente</button>
+</div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("splash").style.display="none";
+},2000);
+
+const max = 100;
+
+let data = {
+    tv: JSON.parse(localStorage.getItem("tv")) || 0,
+    mobile: JSON.parse(localStorage.getItem("mobile")) || 0,
+    projector: JSON.parse(localStorage.getItem("projector")) || 0
+};
+
+function render(type){
+    const container = document.getElementById(type);
+    const counter = document.getElementById("counter-" + type);
+    const bar = document.getElementById("bar-" + type);
+
+    container.innerHTML = "";
+
+    for(let i=0;i<max;i++){
+        let div = document.createElement("div");
+        div.classList.add("bubble");
+        if(i < data[type]) div.classList.add("active");
+        container.appendChild(div);
+    }
+
+    counter.innerText = `${data[type]} / ${max}`;
+    bar.style.width = (data[type]/max*100)+"%";
+
+    localStorage.setItem(type, data[type]);
+}
+
+function add(type){
+    if(data[type] < max){
+        data[type]++;
+        render(type);
+    }
+}
+
+render("tv");
+render("mobile");
+render("projector");
+
+</script>
+
+</body>
+</html>
